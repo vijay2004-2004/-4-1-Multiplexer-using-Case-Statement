@@ -1,0 +1,18 @@
+module tb_mux_4to1_case;
+    reg [1:0] sel;
+    reg [3:0] d;
+    wire y;
+
+    mux_4to1_case uut(sel, d, y);
+
+    initial begin
+        $dumpfile("mux_case.vcd"); $dumpvars(0, tb_mux_4to1_case);
+        d = 4'b1010;
+
+        sel = 2'b00; #10;
+        sel = 2'b01; #10;
+        sel = 2'b10; #10;
+        sel = 2'b11; #10;
+        $finish;
+    end
+endmodule
